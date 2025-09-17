@@ -1,0 +1,7 @@
+# Git Workflow
+
+1. git init
+2. git add .
+3. git commit -m "Initial commit: Email validation, welcome mail, user DB insert, user list"
+4. git remote add origin https://github.com/PatriciaTugumisirize/Task-App.git
+5. git push -u origin main
