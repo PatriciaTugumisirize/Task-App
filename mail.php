@@ -47,16 +47,16 @@ $dbname     = $_ENV['DB_NAME'];
             $mail->Port       = 465;
 
             //Recipients
-            $mail->setFrom('ics2.2@noreply.com', 'ICS 2.2');
+            $mail->setFrom('patricia.tugumisirize@strathmore.edu', 'BBIT E 2.2');
             $mail->addAddress($userEmail, $userName);
 
             //Content
             $mail->isHTML(true);
-            $mail->Subject = 'Welcome to ICS 2.2! Account Verification';
+            $mail->Subject = 'Welcome to BBIT E 2.2! Account Verification';
             $mail->Body    = "Hello " . htmlspecialchars($userName) . ",<br><br>" .
-                             "You requested an account on ICS 2.2.<br><br>" .
+                             "You requested an account on BBIT E  2.2.<br><br>" .
                              "In order to use this account you need to <a href='#'>Click Here</a> to complete the registration process.<br><br>" .
-                             "Regards,<br>Systems Admin<br>ICS 2.2";
+                             "Regards,<br>Systems Admin<br>BBIT E 2.2";
             
             $mail->send();
             echo 'Message has been sent successfully!';

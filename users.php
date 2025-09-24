@@ -27,7 +27,7 @@ if ($conn->connect_error) {
 
 // --- Fetch Users ---
 // SQL query to get all users, ordered by their ID
-$sql = "SELECT id, name, email, reg_date FROM users ORDER BY id ASC";
+$sql = "SELECT id, name, email, reg_date FROM users ORDER BY name ASC";
 $result = $conn->query($sql);
 
 ?>

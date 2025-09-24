@@ -1,28 +1,123 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Email Test Form</title>
-    <style>
-        body { font-family: sans-serif; padding: 20px; }
-        input { display: block; margin-bottom: 10px; padding: 5px; }
-    </style>
+  <meta charset="UTF-8">
+  <title>Email Test Form</title>
+  <style>
+    body {
+      font-family: "Times New Roman", Times, serif;
+      background: linear-gradient(135deg, #000116, #000110);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      font-family: "Times New Roman", Times, serif;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #333;
+      font-size: 26px;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      margin: 10px 0 5px;
+      font-weight: bold;
+      color: #444;
+    }
+
+    input[type="text"],
+    input[type="email"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      outline: none;
+      transition: border-color 0.3s;
+      font-family: "Times New Roman", Times, serif;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus {
+      border-color: #4e54c8;
+    }
+
+    input[type="submit"] {
+      margin-top: 20px;
+      background: #00010a;
+      color: #fff;
+      border: none;
+      padding: 12px;
+      width: 100%;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+      font-family: "Times New Roman", Times, serif;
+    }
+
+    input[type="submit"]:hover {
+      background: #01021d;
+    }
+
+    .note {
+      margin-top: 15px;
+      font-size: 13px;
+      color: #666;
+    }
+
+    .success {
+      margin-top: 15px;
+      padding: 10px;
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+      border-radius: 6px;
+      display: none; /* hidden by default */
+    }
+  </style>
 </head>
 <body>
 
-    <h1>REGISTER!!</h1>
+  <div class="container">
+    <h1>Register Now</h1>
+    <!-- show message if email sent -->
+    <div id="successMessage" class="success">✅ Email sent successfully!</div>
 
     <form action="mail.php" method="POST">
-        
-        <label for="name">Your Name:</label>
-        <input type="text" id="name" name="name" required>
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" name="name" required>
 
-        <label for="email">Your Email:</label>
-        <input type="email" id="email" name="email" required>
+      <label for="email">Email Address:</label>
+      <input type="email" id="email" name="email" required>
 
-        <input type="submit" value="Register user">
-
+      <input type="submit" value="Register User">
     </form>
+
+    <p class="note">Your details are safe with us. 💌</p>
+  </div>
+
+  <script>
+    // check if URL has ?success=1 and show message
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('success') === '1') {
+      document.getElementById('successMessage').style.display = 'block';
+    }
+  </script>
 
 </body>
 </html>
